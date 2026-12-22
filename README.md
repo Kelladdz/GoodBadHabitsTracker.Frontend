@@ -1,29 +1,26 @@
-# GoodBadHabitTracker
-![.NET](https://img.shields.io/badge/.NET-8-blue)  ![React](https://img.shields.io/badge/React-v17-blue)  ![SQL Server](https://img.shields.io/badge/SQL%20Server-2019-blue)  ![JWT](https://img.shields.io/badge/JWT-Authentication-blue)  ![FluentValidation](https://img.shields.io/badge/FluentValidation-10.0-blue)  ![Unit Tests](https://img.shields.io/badge/Unit%20Tests-130%2B-green)
+# Good Bad Habits Tracker · React client
 
-## Overview
-This project is a **monolithic SaaS application** developed for **habit tracking**. Built with **C#**, using the **ASP.NET Core Framework** (.NET 8) and **React** for the frontend, the application allows users to add, manage, and monitor both positive and negative habits.
+Track habits you want to build or break. Pick a date on the calendar, record a result and add a comment for context. For time-based habits, use the stopwatch to measure elapsed time or the timer to count down to a goal.
 
-### Features:
-- **Custom calendar**, **stopwatch**, and **timer** functionalities.
-- Ability to **add comments** for habits.
-- **User authentication** and **authorization** implemented using **JWT** and **OAuth 2.0** via **Auth0**. The OAuth 2.0 authorization employs **PKCE** to prevent data exposure, enhancing security.
-  
-### Security Enhancements:
-- Additional security layers following **OWASP** guidelines, including an **encoded user context** passed securely in cookies.
+This React 18 client uses Vite, Redux Toolkit and Chart.js. The [ASP.NET Core API](https://github.com/Kelladdz/GoodBadHabitsTracker.Backend) stores habit data and handles daily updates.
 
-### Design Patterns:
-- **CQRS** (Command Query Responsibility Segregation) and **Result Pattern** were used for clean architecture and maintainable code.
+## Authentication and configuration
 
-### Tech Stack:
-- **Backend**: C#, ASP.NET Core, JWT, OAuth 2.0, Entity Framework
-- **Frontend**: React
-- **Database**: SQL Server
-- **Validation**: FluentValidation
-- **Testing**: XUnit, FluentAssertions, Moq
+Review the [authentication hook](src/hooks/useAuth.js), [API calls](src/store/api/authApi.js) and [authentication actions](src/store/actions/authActions.js) for the environment variables used by the sign-in flow. Configure the local API URLs, Auth0 domain, audience, public client ID and callback URLs in `.env.local`.
 
-### Additional Information:
-- Over **130 unit tests** written using **XUnit**, **FluentAssertions**, and **Moq** to ensure code quality and reliability.
+Vite exposes `VITE_*` values to the browser. Never put a client secret in these variables. Any flow that requires a confidential client must handle its secret on the server.
 
-## License:
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## Local development
+
+From the repository root, install the dependencies and start Vite.
+
+```sh
+npm install
+npm run dev
+```
+
+Open the URL printed by Vite. Run `npm run lint` to check the source and `npm run build` to create a production bundle.
+
+## License
+
+MIT
